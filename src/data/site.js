@@ -142,9 +142,9 @@ export const CONTACT = {
   address:
     "Kp. Cinisti RT 01/RW 07, Desa Cinisti, Kecamatan Bayongbong, Kabupaten Garut, Jawa Barat.",
   addressLabel: "Kp. Cinisti RT 01/RW 07, Kab. Garut",
-  phone: "+62 812-3456-7890",
-  whatsapp: "6281234567890",
-  email: "info@yaspimiyah.sch.id",
+  phone: "+62-856-2441-7168",
+  whatsapp: "+62-856-2441-7168",
+  email: "miftahulhidayathgrt@gmail.com",
   hours: "Senin - Sabtu",
   hoursDetail: "07.00 - 16.00 WIB",
   mapsUrl:
