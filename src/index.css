@@ -72,7 +72,7 @@ body {
 
 /* Teks berjalan di bagian bawah layar */
 .running-text-track {
-  animation: running-text 90s linear infinite;
+  animation: running-text 45s linear infinite;
 }
 
 .running-text-track:hover {
