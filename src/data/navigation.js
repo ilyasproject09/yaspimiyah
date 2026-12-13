@@ -13,12 +13,6 @@ export const NAV_LINKS = [
   { id: 8, label: 'Kontak', to: '/kontak' },
 ]
 
-export const UNIT_LINKS = UNITS.map((unit) => ({
-  id: unit.id,
-  label: unit.shortName,
-  to: `/unit/${unit.slug}`,
-}))
-
 // Dibaca ulang tiap render supaya ikut data terbaru dari database.
 export function getUnitLinks() {
   return UNITS.map((unit) => ({ id: unit.id, label: unit.shortName, to: `/unit/${unit.slug}` }))

@@ -426,6 +426,11 @@ export default function Home() {
                 Semua Agenda →
               </Link>
             </div>
+            {upcoming.length === 0 && (
+              <p className="rounded-2xl border border-dashed border-border bg-white p-6 text-sm text-muted">
+                Belum ada agenda mendatang. Agenda baru tampil di sini setelah ditambahkan dari dashboard.
+              </p>
+            )}
             <div className="space-y-4">
               {upcoming.map((a) => {
                 const d = new Date(a.date);
