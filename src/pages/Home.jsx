@@ -5,6 +5,7 @@ import { UNITS } from "../data/units.js";
 import { ACTIVITIES } from "../data/activities.js";
 import { GALLERY_DIVISIONS } from "../data/gallery.js";
 import { VIDEOS } from "../data/videos.js";
+import { youtubeThumbnailUrl } from "../lib/youtube.js";
 
 export default function Home() {
   // Dihitung di dalam komponen supaya data Supabase yang dimuat lebih dulu ikut tampil.
@@ -13,6 +14,9 @@ export default function Home() {
   const galleryPreview = GALLERY_DIVISIONS.flatMap((g) => g.photos).slice(0, 6);
   // Video beranda hanya yang ditandai dari dashboard. Tanpa tanda, bagian ini kosong.
   const featuredVideo = VIDEOS.find((video) => video.featured);
+  const featuredThumbnail = featuredVideo
+    ? featuredVideo.thumbnail || youtubeThumbnailUrl(featuredVideo.file)
+    : "";
 
   return (
     <div className="bg-white">
@@ -485,9 +489,9 @@ export default function Home() {
             <div className="relative rounded-2xl overflow-hidden bg-bg-card border border-border aspect-video">
               {featuredVideo ? (
                 <>
-                  {featuredVideo.thumbnail ? (
+                  {featuredThumbnail ? (
                     <img
-                      src={featuredVideo.thumbnail}
+                      src={featuredThumbnail}
                       alt={featuredVideo.title}
                       className="w-full h-full object-cover"
                     />

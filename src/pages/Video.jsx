@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import PageHero from '../components/PageHero.jsx'
 import { VIDEOS } from '../data/videos.js'
+import { youtubeEmbedUrl, youtubeThumbnailUrl } from '../lib/youtube.js'
 
 export default function Video() {
   const [active, setActive] = useState('semua')
@@ -13,11 +14,13 @@ export default function Video() {
     .map((name) => ({ name, list: VIDEOS.filter((video) => (video.division || 'Yayasan') === name) }))
     .filter((group) => group.list.length > 0)
 
-  const videoCard = (video) => (
+  const videoCard = (video) => {
+    const thumbnail = video.thumbnail || youtubeThumbnailUrl(video.file)
+    return (
     <div key={video.id} className="bg-white rounded-2xl border border-border overflow-hidden shadow-sm">
       <button onClick={() => setPlaying(video)} className="relative block w-full aspect-video bg-bg-card">
-        {video.thumbnail ? (
-          <img src={video.thumbnail} alt={video.title} className="w-full h-full object-cover" />
+        {thumbnail ? (
+          <img src={thumbnail} alt={video.title} className="w-full h-full object-cover" />
         ) : video.file ? (
           <video src={video.file} preload="metadata" muted playsInline className="w-full h-full object-cover" />
         ) : null}
@@ -33,7 +36,8 @@ export default function Video() {
         <p className="text-xs text-muted mt-1 line-clamp-2">{video.description}</p>
       </div>
     </div>
-  )
+    )
+  }
 
   return (
     <div className="bg-white">
@@ -92,7 +96,19 @@ export default function Video() {
               <div className="text-white font-display font-bold">{playing.title}</div>
               <button onClick={() => setPlaying(null)} aria-label="Tutup" className="text-white/80 hover:text-white text-sm">Tutup ✕</button>
             </div>
-            <video src={playing.file} controls autoPlay playsInline className="w-full rounded-2xl bg-black max-h-[75vh]" />
+            {youtubeEmbedUrl(playing.file) ? (
+              <div className="aspect-video w-full overflow-hidden rounded-2xl bg-black">
+                <iframe
+                  src={youtubeEmbedUrl(playing.file)}
+                  title={playing.title}
+                  className="w-full h-full"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowFullScreen
+                />
+              </div>
+            ) : (
+              <video src={playing.file} controls autoPlay playsInline className="w-full rounded-2xl bg-black max-h-[75vh]" />
+            )}
           </div>
         </div>
       )}
