@@ -14,6 +14,7 @@ import Video from './pages/Video.jsx'
 import Gallery from './pages/Gallery.jsx'
 import Contact from './pages/Contact.jsx'
 import Search from './pages/Search.jsx'
+import Donate from './pages/Donate.jsx'
 import NotFound from './pages/NotFound.jsx'
 import LoadingOverlay from './components/LoadingOverlay.jsx'
 
@@ -75,6 +76,7 @@ export default function App() {
           <Route path="/video" element={<Video />} />
           <Route path="/galeri" element={<Gallery />} />
           <Route path="/kontak" element={<Contact />} />
+          <Route path="/donasi" element={<Donate />} />
           <Route path="/cari" element={<Search />} />
           <Route path="*" element={<NotFound />} />
         </Route>

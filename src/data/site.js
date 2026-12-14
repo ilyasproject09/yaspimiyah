@@ -212,6 +212,50 @@ export const EMIS = {
   },
 };
 
+export const DONATE = {
+  badge: "DONASI & INFAQ",
+  title: "Mari Berbagi, Mari Peduli",
+  subtitle:
+    "Donasi Anda membantu biaya pendidikan, beasiswa santri, dan sarana belajar peserta didik YASPIMIYAH.",
+  image: "/Assets/2.png",
+  intro:
+    "Yayasan Pendidikan Islam Miftahul Hidayah menerima infaq dan donasi untuk mendukung pendidikan peserta didik. Setiap donasi berapapun nilainya sangat berarti bagi kami.",
+  categories: [
+    { id: 1, label: "Pendidikan & Operasional", desc: "Sarana belajar dan kebutuhan harian lembaga." },
+    { id: 2, label: "Beasiswa Santri Yatim & Dhuafa", desc: "Bantuan biaya bagi santri yang membutuhkan." },
+    { id: 3, label: "Pembangunan & Fasilitas", desc: "Perbaikan dan pengembangan fasilitas lembaga." },
+    { id: 4, label: "Lainnya", desc: "Kebutuhan lain sesuai arahan donatur." },
+  ],
+  presets: [10000, 25000, 50000, 100000, 250000, 500000],
+    // Tiga cara berdonasi. Detail bank dan e-wallet diisi di sini bila data resminya sudah ada.
+  methods: [
+    {
+      id: 1,
+      key: "bank",
+      label: "Bank",
+      buttonLabel: "Kirim via Bank",
+      desc: "Transfer ke rekening resmi yayasan.",
+    },
+    {
+      id: 2,
+      key: "ewallet",
+      label: "E-Wallet",
+      buttonLabel: "Kirim via E-Wallet",
+      desc: "Bayar lewat e-wallet atau pindai kode QRIS.",
+    },
+    {
+      id: 3,
+      key: "tunai",
+      label: "Tunai",
+      buttonLabel: "Donasi Tunai",
+      desc: "Serahkan langsung di kantor yayasan.",
+    },
+  ],
+  // Kosong dulu. Isi dari data resmi yayasan, tampilannya langsung berubah.
+  bankDetail: { bankName: "", accountNumber: "", accountHolder: "" },
+  ewalletDetail: { walletName: "", accountNumber: "", accountHolder: "", qrisImage: "" },
+};
+
 export const FACILITIES = [
   {
     id: 1,

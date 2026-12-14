@@ -609,6 +609,45 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Donasi */}
+      <section className="py-20 bg-bg-soft border-b border-border">
+        <div className="max-w-[1280px] mx-auto px-4 sm:px-6">
+          <Link
+            to="/donasi"
+            className="group block bg-grad-green text-white rounded-3xl p-6 sm:p-10 shadow-lg overflow-hidden relative"
+          >
+            <div aria-hidden="true" className="pointer-events-none absolute -top-24 -right-16 h-64 w-64 rounded-full bg-accent/25 blur-[70px]" />
+            <div className="relative grid lg:grid-cols-[1fr_auto] gap-8 items-center">
+              <div>
+                <div className="inline-block px-3 py-1.5 rounded-full bg-white/15 text-white text-[11px] font-bold tracking-widest mb-4">
+                  DONASI &amp; INFAQ
+                </div>
+                <h2 className="font-display font-extrabold text-2xl sm:text-3xl mb-3">
+                  Mari Berbagi untuk Pendidikan Santri
+                </h2>
+                <p className="text-emerald-100 text-sm sm:text-[15px] leading-relaxed max-w-2xl mb-6">
+                  Donasi Anda membantu biaya pendidikan, beasiswa santri yatim &amp; dhuafa, dan sarana belajar peserta didik {SITE.shortName}.
+                </p>
+                <div className="flex flex-wrap gap-2 mb-8">
+                  {['Beasiswa Santri', 'Pendidikan', 'Pembangunan'].map((label) => (
+                    <span key={label} className="text-[11px] font-semibold bg-white/10 border border-white/20 px-3 py-1.5 rounded-full">
+                      {label}
+                    </span>
+                  ))}
+                </div>
+                <span className="btn-grad-accent text-accent-dark inline-flex items-center gap-2 font-display font-bold text-sm px-6 py-3 rounded-full shadow-lg">
+                  Berdonasi Sekarang
+                  <svg className="w-4 h-4 transition group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M5 12h14M12 5l7 7-7 7" /></svg>
+                </span>
+              </div>
+              <div className="hidden lg:flex w-36 h-36 rounded-[2rem] bg-white/10 border border-white/20 backdrop-blur items-center justify-center shrink-0">
+                <svg className="w-16 h-16 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" /></svg>
+              </div>
+            </div>
+          </Link>
+        </div>
+      </section>
+
       {/* CTA */}
       {CTA.active !== false && (
       <section className="py-20 bg-grad-green text-white">

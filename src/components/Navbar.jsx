@@ -71,6 +71,10 @@ export default function Navbar() {
         </nav>
 
         <div className="flex items-center gap-2">
+          <Link to="/donasi" className="hidden md:inline-flex items-center gap-2 btn-grad-accent text-accent-dark text-sm font-display font-bold px-4 py-2 rounded-full transition hover:-translate-y-0.5">
+            <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" /></svg>
+            Donasi
+          </Link>
           <Link to="/kontak" className="hidden md:inline-flex items-center gap-2 btn-grad-green text-white text-sm font-display font-semibold px-4 py-2 rounded-full hover:bg-grad-green transition">
             Pendaftaran
           </Link>
@@ -100,6 +104,10 @@ export default function Navbar() {
                 {u.label}
               </Link>
             ))}
+            <Link to="/donasi" onClick={() => setOpen(false)} className="mt-2 inline-flex items-center justify-center gap-2 btn-grad-accent text-accent-dark text-sm font-display font-bold px-4 py-2 rounded-full transition">
+              <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" /></svg>
+              Donasi Sekarang
+            </Link>
             <Link to="/kontak" onClick={() => setOpen(false)} className="mt-2 inline-flex items-center justify-center gap-2 btn-grad-green text-white text-sm font-display font-semibold px-4 py-2 rounded-full hover:bg-grad-green transition">
               Pendaftaran
             </Link>
