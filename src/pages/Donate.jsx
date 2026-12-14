@@ -26,7 +26,7 @@ const METHOD_ICONS = {
 export default function Donate() {
   const [form, setForm] = useState({ name: '', phone: '', note: '', method: 'bank' })
   const [status, setStatus] = useState('')
-  const [done, setDone] = useState('')
+  const [maintenanceMethod, setMaintenanceMethod] = useState(null)
 
   const bank = DONATE.bankDetail || {}
   const wallet = DONATE.ewalletDetail || {}
@@ -38,26 +38,15 @@ export default function Donate() {
     setStatus('')
   }
 
+  const showMaintenance = (key) => {
+    const method = DONATE.methods.find((m) => m.key === key) || DONATE.methods[0]
+    chooseMethod(method.key)
+    setMaintenanceMethod(method)
+  }
+
   const submit = (event) => {
     event.preventDefault()
-    if (!form.name.trim()) {
-      setStatus('Nama donatur wajib diisi.')
-      return
-    }
-    if (!form.phone.trim()) {
-      setStatus('Nomor WhatsApp wajib diisi.')
-      return
-    }
-    const methodKey = event.nativeEvent?.submitter?.value || form.method
-    const method = DONATE.methods.find((m) => m.key === methodKey) || DONATE.methods[0]
-    setForm((prev) => ({ ...prev, method: method.key }))
-    setStatus('')
-    setDone(
-      `Terima kasih, ${form.name.trim()}. Pilihan donasi Anda: ${method.label}. ` +
-        (method.key === 'tunai'
-          ? `Silakan datang ke kantor yayasan pada jam operasional (${CONTACT.hours} ${CONTACT.hoursDetail}) dan sebutkan nama Anda.`
-          : 'Silakan hubungi kantor yayasan untuk detail pembayaran resmi, atau datang langsung ke sekretariat.'),
-    )
+    showMaintenance(form.method)
   }
 
   return (
@@ -128,7 +117,7 @@ export default function Donate() {
                         type="submit"
                         value={method.key}
                         aria-pressed={selected}
-                        onClick={() => chooseMethod(method.key)}
+                        onClick={() => showMaintenance(method.key)}
                         className={`flex flex-col items-start gap-2 rounded-2xl border-0 p-4 text-left transition ${METHOD_STYLES[method.key]} ${selected ? 'scale-[1.02] ring-2 ring-slate-900/25' : 'opacity-90 hover:opacity-100'}`}
                       >
                         <span className="grid h-10 w-10 place-items-center rounded-2xl bg-white/20 text-white">
@@ -180,19 +169,60 @@ export default function Donate() {
               </fieldset>
 
               {status && <p className="text-sm font-semibold text-red-600">{status}</p>}
-              {done && <p className="rounded-2xl border border-violet-200 bg-violet-50 p-4 text-sm font-semibold text-slate-800">{done}</p>}
 
               <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 border-t border-slate-200 pt-5 text-xs text-slate-500">
                 <span>WhatsApp: {CONTACT.whatsapp}</span>
                 <span>Email: {CONTACT.email}</span>
               </div>
               <p className="text-center text-[11px] text-slate-500">
-                Catatan: halaman ini belum terhubung ke pembayaran otomatis. Detail bank dan e-wallet tampil di sini setelah data resminya diisi.
+                Catatan: tombol donasi sedang dalam tahap pemeliharaan server. Silakan coba lagi nanti.
               </p>
             </form>
           </div>
         </div>
       </section>
+
+      {maintenanceMethod && (
+        <div
+          className="fixed inset-0 z-[100] flex items-center justify-center p-4"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="maintenance-title"
+        >
+          <button
+            type="button"
+            aria-label="Tutup pesan"
+            className="absolute inset-0 cursor-default bg-slate-900/70 backdrop-blur-sm"
+            onClick={() => setMaintenanceMethod(null)}
+          />
+          <div className="relative w-full max-w-md rounded-3xl border border-amber-100 bg-white p-6 text-center shadow-2xl sm:p-8">
+            <button
+              type="button"
+              aria-label="Tutup pesan"
+              onClick={() => setMaintenanceMethod(null)}
+              className="absolute right-4 top-4 grid h-8 w-8 place-items-center rounded-full bg-slate-100 text-slate-500 transition hover:bg-slate-200 hover:text-slate-800"
+            >
+              <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M18 6 6 18M6 6l12 12" /></svg>
+            </button>
+            <div className="mx-auto mb-4 grid h-16 w-16 place-items-center rounded-full bg-amber-100 text-amber-600">
+              <svg className="h-8 w-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7z" /></svg>
+            </div>
+            <h3 id="maintenance-title" className="mb-2 font-display text-xl font-extrabold text-slate-900">
+              Sedang dalam tahap pemeliharaan server
+            </h3>
+            <p className="mb-6 text-sm leading-relaxed text-slate-600">
+              Donasi melalui {maintenanceMethod.label} belum dapat diproses saat ini. Silakan coba lagi nanti, atau hubungi kantor yayasan untuk bantuan.
+            </p>
+            <button
+              type="button"
+              onClick={() => setMaintenanceMethod(null)}
+              className="btn-grad-green w-full rounded-full px-6 py-3 font-display text-sm font-bold text-white shadow-lg transition hover:brightness-110"
+            >
+              Mengerti
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   )
 }
