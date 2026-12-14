@@ -21,20 +21,35 @@ export default function Home() {
   return (
     <div className="bg-white">
       {/* Hero */}
-      <section className="relative overflow-hidden border-b border-border bg-gradient-to-br from-bg-soft via-white to-primary/5">
-        {/* Latar dekoratif */}
+      <section className="relative overflow-hidden border-b border-border bg-dark">
+        {/* Foto latar layar penuh */}
+        <img
+          src={HERO.image}
+          alt=""
+          aria-hidden="true"
+          className="absolute inset-0 h-full w-full object-cover"
+        />
+        {/* Lapisan gelap supaya teks mudah dibaca */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-32 -left-32 h-[420px] w-[420px] rounded-full bg-primary/20 blur-[120px]"
+          className="absolute inset-0 bg-gradient-to-r from-primary-dark/95 via-primary-dark/80 to-primary-dark/30"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -bottom-40 -right-24 h-[460px] w-[460px] rounded-full bg-accent/30 blur-[130px]"
+          className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent"
         />
-        <div className="relative mx-auto grid max-w-[1280px] items-center gap-12 px-4 py-16 sm:px-6 sm:py-20 lg:grid-cols-2 lg:gap-16 lg:py-28">
-          <div>
-            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-accent/60 bg-white/80 px-4 py-2 text-[11px] font-semibold text-accent-dark shadow-sm backdrop-blur">
-              <span className="grid h-5 w-5 place-items-center rounded-full bg-accent/25 text-accent-dark">
+        {/* Cahaya dekoratif */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-32 -left-32 h-[420px] w-[420px] rounded-full bg-accent/20 blur-[120px]"
+        />
+
+        {/* Desktop: tinggi pas satu layar (dikurangi tinggi top bar + navbar).
+            Tablet dan mobile: tinggi mengikuti isi. */}
+        <div className="relative mx-auto flex max-w-[1280px] flex-col justify-center px-4 py-14 sm:px-6 sm:py-16 lg:h-[calc(100svh-8.25rem)] lg:max-h-screen lg:min-h-[560px] lg:py-0">
+          <div className="flex w-full max-w-2xl flex-col items-start">
+            <div className="mb-6 inline-flex max-w-full items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-2 text-[11px] font-semibold text-white shadow-sm backdrop-blur">
+              <span className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-accent text-accent-dark">
                 <svg
                   className="h-3.5 w-3.5"
                   viewBox="0 0 24 24"
@@ -45,16 +60,16 @@ export default function Home() {
                   <path d="M12 2l3 7h7l-5.5 4 2 7L12 16l-6.5 4 2-7L2 9h7z" />
                 </svg>
               </span>
-              {HERO.badge}
+              <span className="truncate">{HERO.badge}</span>
             </div>
 
-            <h1 className="mb-6 font-display text-[1.75rem] font-extrabold leading-[1.15] tracking-tight text-dark sm:text-4xl md:text-5xl">
+            <h1 className="mb-5 font-display text-[1.625rem] font-extrabold leading-[1.18] tracking-tight text-white sm:text-4xl lg:text-[2.75rem]">
               {HERO.titleLines.slice(0, -1).map((line) => (
                 <span key={line} className="block">
                   {line}
                 </span>
               ))}
-              <span className="relative inline-block text-primary">
+              <span className="relative inline-block text-accent">
                 {HERO.titleLines[HERO.titleLines.length - 1]}
                 <svg
                   className="absolute -bottom-2 left-0 w-full"
@@ -74,14 +89,14 @@ export default function Home() {
               </span>
             </h1>
 
-            <p className="mb-8 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
+            <p className="mb-7 max-w-xl text-sm leading-relaxed text-white/85 sm:text-base">
               {HERO.subtitle}
             </p>
 
-            <div className="mb-10 flex flex-wrap items-center gap-4">
+            <div className="mb-8 flex flex-wrap items-center gap-4">
               <Link
                 to={HERO.primaryCta.to}
-                className="group inline-flex items-center gap-2 rounded-2xl bg-primary px-6 py-3.5 font-display text-sm font-semibold text-white shadow-lg shadow-primary/25 transition hover:-translate-y-0.5 hover:bg-primary-dark hover:shadow-xl hover:shadow-primary/30"
+                className="group inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3.5 font-display text-sm font-bold text-primary-dark shadow-lg shadow-black/25 transition hover:-translate-y-0.5 hover:bg-white"
               >
                 {HERO.primaryCta.label}
                 <svg
@@ -96,7 +111,7 @@ export default function Home() {
               </Link>
               <Link
                 to={HERO.secondaryCta.to}
-                className="inline-flex items-center gap-2 rounded-2xl border border-border bg-white/80 px-6 py-3.5 font-display text-sm font-semibold text-primary shadow-sm backdrop-blur transition hover:-translate-y-0.5 hover:border-primary/40 hover:bg-white"
+                className="inline-flex items-center gap-2 rounded-full border border-white/40 bg-white/10 px-6 py-3.5 font-display text-sm font-semibold text-white shadow-sm backdrop-blur transition hover:-translate-y-0.5 hover:border-white/70 hover:bg-white/20"
               >
                 <svg
                   className="h-4 w-4"
@@ -112,67 +127,79 @@ export default function Home() {
               </Link>
             </div>
 
-            <div className="grid max-w-md grid-cols-3 divide-x divide-border rounded-2xl border border-white bg-white/70 p-4 shadow-sm backdrop-blur">
+            <div className="grid w-full max-w-md grid-cols-3 divide-x divide-white/15 rounded-2xl border border-white/20 bg-white/10 p-4 shadow-sm backdrop-blur">
               {STATS.map((s) => (
                 <div key={s.id} className="px-3 first:pl-0 last:pr-0">
-                  <div className="font-display text-xl font-extrabold text-primary sm:text-2xl">
+                  <div className="font-display text-lg font-extrabold text-white sm:text-xl">
                     {s.value}
                   </div>
-                  <div className="text-[11px] text-muted sm:text-xs">
+                  <div className="text-[11px] text-white/70 sm:text-xs">
                     {s.label}
                   </div>
                 </div>
               ))}
             </div>
+
+            {/* Kartu kecil untuk tablet dan mobile */}
+            <div className="mt-6 flex w-full max-w-md items-center gap-3 rounded-2xl border border-white/20 bg-white/10 p-4 text-left shadow-sm backdrop-blur lg:hidden">
+              <div className="grid h-10 w-10 shrink-0 place-items-center rounded-2xl bg-accent text-primary-dark">
+                <svg
+                  className="h-5 w-5"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                >
+                  <path d="M4 19.5A2.5 2.5 0 016.5 17H20" />
+                  <path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z" />
+                </svg>
+              </div>
+              <div className="min-w-0">
+                <div className="font-display text-sm font-bold text-white">
+                  {HERO.imageCardTitle}
+                </div>
+                <div className="text-xs text-white/70">{HERO.imageCardText}</div>
+              </div>
+              <span className="ml-auto shrink-0 rounded-full bg-accent px-2.5 py-1 font-display text-[11px] font-bold text-accent-dark">
+                {HERO.floatingBadge}
+              </span>
+            </div>
           </div>
 
-          <div className="relative mx-auto w-full max-w-lg lg:max-w-none">
-            {/* Bingkai dekoratif di belakang foto */}
-            <div
-              aria-hidden="true"
-              className="absolute -inset-3 rotate-3 rounded-[2.5rem] bg-gradient-to-br from-primary/25 to-accent/40"
-            />
-            <div className="relative overflow-hidden rounded-[2rem] border-4 border-white bg-bg-card shadow-2xl shadow-primary/15">
-              <img
-                src={HERO.image}
-                alt={HERO.imageAlt}
-                className="h-[280px] w-full object-cover sm:h-[340px] md:h-[420px]"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent" />
-              <div className="absolute inset-x-4 bottom-4 flex items-center gap-3 rounded-2xl border border-white/70 bg-white/85 p-4 shadow-sm backdrop-blur-md">
-                <div className="grid h-10 w-10 shrink-0 place-items-center rounded-2xl bg-primary text-white">
-                  <svg
-                    className="h-5 w-5"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                  >
-                    <path d="M4 19.5A2.5 2.5 0 016.5 17H20" />
-                    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z" />
-                  </svg>
-                </div>
-                <div>
-                  <div className="font-display text-sm font-bold text-dark">
-                    {HERO.imageCardTitle}
-                  </div>
-                  <div className="text-xs text-muted">{HERO.imageCardText}</div>
-                </div>
-              </div>
-            </div>
-            <div className="absolute -top-4 -right-2 flex items-center gap-2 rounded-2xl border border-white bg-accent px-4 py-2.5 font-display text-sm font-bold text-accent-dark shadow-lg shadow-accent/30">
+          {/* Kartu kecil di kanan bawah (desktop saja) */}
+          <div className="absolute bottom-8 right-6 hidden max-w-xs items-center gap-3 rounded-2xl border border-white/20 bg-white/10 p-4 shadow-lg backdrop-blur lg:flex">
+            <div className="grid h-10 w-10 shrink-0 place-items-center rounded-2xl bg-accent text-primary-dark">
               <svg
-                className="h-4 w-4"
+                className="h-5 w-5"
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
                 strokeWidth="2"
               >
-                <circle cx="12" cy="12" r="10" />
-                <path d="M12 6v6l4 2" />
+                <path d="M4 19.5A2.5 2.5 0 016.5 17H20" />
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z" />
               </svg>
-              {HERO.floatingBadge}
             </div>
+            <div>
+              <div className="font-display text-sm font-bold text-white">
+                {HERO.imageCardTitle}
+              </div>
+              <div className="text-xs text-white/70">{HERO.imageCardText}</div>
+            </div>
+          </div>
+
+          <div className="absolute right-6 top-8 hidden items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-2.5 font-display text-sm font-bold text-white shadow-lg backdrop-blur lg:flex">
+            <svg
+              className="h-4 w-4 text-accent"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+            >
+              <circle cx="12" cy="12" r="10" />
+              <path d="M12 6v6l4 2" />
+            </svg>
+            {HERO.floatingBadge}
           </div>
         </div>
       </section>
