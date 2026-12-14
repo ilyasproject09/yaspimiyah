@@ -1,5 +1,4 @@
 import { Link } from 'react-router-dom'
-import PageHero from '../components/PageHero.jsx'
 import { SITE, PROFILE_INTRO, HISTORY, VISION, MISSIONS, VALUES, FACILITIES, EMIS, ABOUT } from '../data/site.js'
 import { UNITS } from '../data/units.js'
 import { FOUNDATION_LEADER, TEACHERS } from '../data/people.js'
@@ -7,12 +6,48 @@ import { FOUNDATION_LEADER, TEACHERS } from '../data/people.js'
 export default function Profile() {
   return (
     <div className="bg-white">
-      <PageHero
-        badge="MENGENAL LEMBAGA"
-        title={`Profil ${SITE.shortName}`}
-        subtitle={PROFILE_INTRO.subtitle}
-        image={PROFILE_INTRO.image || "/Assets/2.png"}
-      />
+      {/* Hero -- gaya sama dengan hero beranda */}
+      <section className="relative overflow-hidden border-b border-border bg-dark">
+        <img
+          src={PROFILE_INTRO.image || "/Assets/2.png"}
+          alt=""
+          aria-hidden="true"
+          className="absolute inset-0 h-full w-full object-cover"
+        />
+        <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-primary-dark/95 via-primary-dark/80 to-primary-dark/30" />
+        <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
+        <div aria-hidden="true" className="pointer-events-none absolute -top-32 -left-32 h-[420px] w-[420px] rounded-full bg-accent/20 blur-[120px]" />
+        <div className="relative mx-auto flex max-w-[1280px] flex-col justify-center px-4 py-14 sm:px-6 sm:py-16 lg:h-[calc(100svh-8.25rem)] lg:max-h-screen lg:min-h-[560px] lg:py-0">
+          <div className="flex w-full max-w-2xl flex-col items-start text-left">
+            <div className="mb-6 inline-flex max-w-full items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-2 text-[11px] font-semibold text-white shadow-sm backdrop-blur">
+              <span className="grid h-5 w-5 shrink-0 place-items-center rounded-full btn-grad-accent text-accent-dark">
+                <svg className="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M12 2l3 7h7l-5.5 4 2 7L12 16l-6.5 4 2-7L2 9h7z" /></svg>
+              </span>
+              <span className="truncate">MENGENAL LEMBAGA</span>
+            </div>
+            <h1 className="mb-5 font-display text-[1.625rem] font-extrabold leading-[1.18] tracking-tight text-white sm:text-4xl lg:text-[2.75rem]">
+              <span className="block">Profil {SITE.shortName}</span>
+              <span className="relative inline-block text-accent">
+                {PROFILE_INTRO.heroAccent || SITE.name}
+                <svg className="absolute -bottom-2 left-0 w-full" height="10" viewBox="0 0 200 10" preserveAspectRatio="none" fill="none" aria-hidden="true">
+                  <path d="M2 7c40-8 90-8 196 0" stroke="#e8b93f" strokeWidth="4" strokeLinecap="round" />
+                </svg>
+              </span>
+            </h1>
+            <p className="mb-7 max-w-xl text-sm leading-relaxed text-white/85 sm:text-base">{PROFILE_INTRO.subtitle}</p>
+            <div className="mb-8 flex flex-wrap items-center gap-4">
+              <Link to="/kegiatan" className="group inline-flex items-center gap-2 rounded-full btn-grad-accent px-6 py-3.5 font-display text-sm font-bold text-primary-dark shadow-lg shadow-black/25 transition hover:-translate-y-0.5">
+                Lihat Kegiatan
+                <svg className="h-3.5 w-3.5 transition group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M5 12h14M12 5l7 7-7 7" /></svg>
+              </Link>
+              <Link to="/donasi" className="inline-flex items-center gap-2 rounded-full border border-white/40 bg-white/10 px-6 py-3.5 font-display text-sm font-semibold text-white shadow-sm backdrop-blur transition hover:-translate-y-0.5 hover:border-white/70/20">
+                <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" /></svg>
+                Donasi
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
 
       {/* Sambutan Pimpinan */}
       <section className="py-16 bg-white border-b border-border">

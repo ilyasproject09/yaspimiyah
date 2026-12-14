@@ -12,9 +12,7 @@ export default function UnitDetail() {
   const gallery = getGalleryByDivision(unit.slug)
   const otherUnits = UNITS.filter((u) => u.slug !== unit.slug)
   // Data dari database bisa tidak lengkap. Pakai array kosong yang aman.
-  const features = Array.isArray(unit.features) ? unit.features : []
   const programs = Array.isArray(unit.programs) ? unit.programs : []
-  const stats = Array.isArray(unit.stats) ? unit.stats : []
   const profile = unit.profile && typeof unit.profile === 'object' ? unit.profile : { title: '', subtitle: '', items: [] }
   const profileItems = Array.isArray(profile.items) ? profile.items : []
   const leader = unit.leader && typeof unit.leader === 'object' ? unit.leader : { name: '', role: '', photo: '' }
@@ -33,60 +31,35 @@ export default function UnitDetail() {
 
   return (
     <div className="bg-white">
-      {/* Hero unit */}
-      <section className="relative overflow-hidden border-b border-border">
-        <img src={unit.heroImage} alt="" aria-hidden="true" className="absolute inset-0 w-full h-full object-cover opacity-20" />
-        <div className="absolute inset-0 bg-gradient-to-br from-bg-soft/95 via-white/85 to-bg-soft/95" />
-        <div className="relative max-w-[1280px] mx-auto px-4 sm:px-6 py-12 sm:py-16 grid lg:grid-cols-2 gap-10 items-center">
-          <div>
-            <div className="mb-4">
-              <button
-                type="button"
-                onClick={() => navigate(-1)}
-                className="inline-flex items-center gap-1.5 mb-3 px-3 py-1.5 rounded-full bg-white/80 border border-border text-dark text-[11px] font-semibold hover:bg-bg-soft transition"
-              >
-                <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M19 12H5M12 19l-7-7 7-7" /></svg>
-                Kembali
-              </button>
-              <div className="flex flex-wrap items-center gap-3">
-                <img src={unit.logo} alt={`Logo ${unit.name}`} className="w-14 h-14 object-contain" />
-                <span className="inline-block px-3 py-1.5 rounded-full bg-bg-warm text-accent-dark text-[11px] font-semibold">{unit.level}</span>
-              </div>
+      {/* Hero unit -- gaya sama dengan hero beranda */}
+      <section className="relative overflow-hidden border-b border-border bg-dark text-white">
+        <img src={unit.heroImage} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover" />
+        <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-primary-dark/95 via-primary-dark/80 to-primary-dark/30" />
+        <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
+        <div aria-hidden="true" className="pointer-events-none absolute -top-32 -left-32 h-[420px] w-[420px] rounded-full bg-accent/20 blur-[120px]" />
+        <div className="relative mx-auto flex max-w-[1280px] flex-col justify-center px-4 py-14 sm:px-6 sm:py-16 lg:py-16">
+          <div className="flex w-full max-w-2xl flex-col items-start text-left">
+            <button
+              type="button"
+              onClick={() => navigate(-1)}
+              className="mb-6 inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/10 px-3.5 py-2 text-[11px] font-semibold text-white shadow-sm backdrop-blur transition hover:bg-white/20"
+            >
+              <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M19 12H5M12 19l-7-7 7-7" /></svg>
+              Kembali
+            </button>
+            <div className="mb-6 inline-flex max-w-full items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-2 text-[11px] font-semibold text-white shadow-sm backdrop-blur">
+              <img src={unit.logo} alt={`Logo ${unit.name}`} className="h-5 w-5 shrink-0 rounded-full bg-white/90 object-contain p-0.5" />
+              <span className="truncate">{unit.level}</span>
             </div>
-            <h1 className="font-display font-extrabold text-2xl sm:text-3xl md:text-4xl text-dark leading-tight mb-4">{unit.name}</h1>
-            <p className="text-muted text-[15px] leading-relaxed mb-6 max-w-xl">{unit.description}</p>
-            <div className="grid sm:grid-cols-3 gap-3 mb-6">
-              {features.map((f) => (
-                <div key={f} className="flex gap-2 p-3 rounded-2xl bg-white/80 border border-border text-xs text-muted leading-relaxed">
-                  <svg className="w-4 h-4 text-primary shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M20 6 9 17l-5-5"/></svg>
-                  {f}
-                </div>
-              ))}
-            </div>
-            <div className="flex flex-wrap gap-2 mb-6">
-              <span className="text-xs font-semibold px-3 py-1.5 rounded-full btn-grad-green text-white">{unit.programLabel}</span>
-              {Number(unit.students) > 0 && (
-                <span className="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full bg-primary/10 text-primary">
-                  <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-                  {Number(unit.students).toLocaleString('id-ID')} Siswa
-                </span>
-              )}
-            </div>
-            <div className="flex flex-wrap gap-3">
-              <Link to="/kontak" className="btn-grad-green text-white font-display font-semibold text-sm px-6 py-3 rounded-2xl hover:bg-grad-green transition">Daftar Sekarang</Link>
-              <a href="#profil-unit" className="bg-white text-primary font-display font-semibold text-sm px-6 py-3 rounded-2xl border border-primary hover:bg-bg-soft transition">Lihat Profil</a>
-            </div>
-          </div>
-          <div className="relative rounded-2xl overflow-hidden border border-white shadow-lg">
-            <img src={unit.heroImage} alt={unit.name} className="w-full h-[260px] sm:h-[340px] md:h-[400px] object-cover" />
-            <div className="absolute inset-x-4 bottom-4 bg-white/90 backdrop-blur rounded-2xl p-4 grid grid-cols-3 gap-2 text-center">
-              {stats.map((s) => (
-                <div key={s.id ?? s.label}>
-                  <div className="font-display font-extrabold text-lg text-primary leading-tight">{s.value}</div>
-                  <div className="text-[10px] text-muted">{s.label}</div>
-                </div>
-              ))}
-            </div>
+            <h1 className="mb-5 font-display text-[1.625rem] font-extrabold leading-[1.18] tracking-tight text-white sm:text-4xl lg:text-[2.75rem]">
+              <span className="relative inline-block text-accent">
+                {unit.name}
+                <svg className="absolute -bottom-2 left-0 w-full" height="10" viewBox="0 0 200 10" preserveAspectRatio="none" fill="none" aria-hidden="true">
+                  <path d="M2 7c40-8 90-8 196 0" stroke="#e8b93f" strokeWidth="4" strokeLinecap="round" />
+                </svg>
+              </span>
+            </h1>
+            <p className="max-w-xl text-sm leading-relaxed text-white/85 sm:text-base">{unit.description}</p>
           </div>
         </div>
       </section>
