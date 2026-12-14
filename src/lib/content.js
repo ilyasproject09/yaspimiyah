@@ -281,7 +281,9 @@ export async function hydrateContent() {
         content: asLines(item.content),
         category: item.category || '',
         date: item.date,
-        dateLabel: item.date_label || dateLabel(item.date),
+        // Selalu dari kolom date, supaya label lama tidak tertinggal
+        // saat tanggal diubah dari dashboard.
+        dateLabel: dateLabel(item.date),
         author: asText(item.author),
         authorRole: item.author_role || '',
         readTime: item.read_time || '',
@@ -307,7 +309,8 @@ export async function hydrateContent() {
         division: item.division || '',
         status: item.status || 'upcoming',
         date: item.date,
-        dateLabel: item.date_label || dateLabel(item.date),
+        // Sama seperti berita: label dihitung dari date, bukan date_label.
+        dateLabel: dateLabel(item.date),
         time: item.time || '',
         location: item.location || '',
         image: item.image || '',

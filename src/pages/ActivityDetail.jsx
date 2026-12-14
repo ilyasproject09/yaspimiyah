@@ -24,9 +24,12 @@ export default function ActivityDetail() {
               <span className="text-muted text-xs">•</span>
               <span className="text-muted text-xs">{activity.status === 'upcoming' ? 'Akan Datang' : 'Telah Terlaksana'}</span>
             </div>
-            <h1 className="font-display font-extrabold text-2xl sm:text-3xl md:text-4xl text-dark leading-tight mb-6">
+            <h1 className="font-display font-extrabold text-2xl sm:text-3xl md:text-4xl text-dark leading-tight mb-4">
               {activity.title}
             </h1>
+            {activity.excerpt && (
+              <p className="text-[17px] leading-relaxed text-muted mb-6">{activity.excerpt}</p>
+            )}
             <div className="grid md:grid-cols-3 gap-4 mb-6 pb-6 border-b border-border">
               <div className="flex items-center gap-2 text-sm text-muted">
                 <svg className="w-4 h-4 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
