@@ -45,7 +45,7 @@ class AppErrorBoundary extends Component {
           <button
             type="button"
             onClick={() => window.location.reload()}
-            className="rounded-2xl bg-primary px-5 py-3 text-sm font-bold text-white"
+            className="rounded-2xl bg-grad-green px-5 py-3 text-sm font-bold text-white"
           >
             Muat Ulang
           </button>

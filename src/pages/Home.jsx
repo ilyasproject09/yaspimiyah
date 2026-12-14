@@ -49,7 +49,7 @@ export default function Home() {
         <div className="relative mx-auto flex max-w-[1280px] flex-col justify-center px-4 py-14 sm:px-6 sm:py-16 lg:h-[calc(100svh-8.25rem)] lg:max-h-screen lg:min-h-[560px] lg:py-0">
           <div className="flex w-full max-w-2xl flex-col items-start">
             <div className="mb-6 inline-flex max-w-full items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-2 text-[11px] font-semibold text-white shadow-sm backdrop-blur">
-              <span className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-accent text-accent-dark">
+              <span className="grid h-5 w-5 shrink-0 place-items-center rounded-full btn-grad-accent text-accent-dark">
                 <svg
                   className="h-3.5 w-3.5"
                   viewBox="0 0 24 24"
@@ -96,7 +96,7 @@ export default function Home() {
             <div className="mb-8 flex flex-wrap items-center gap-4">
               <Link
                 to={HERO.primaryCta.to}
-                className="group inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3.5 font-display text-sm font-bold text-primary-dark shadow-lg shadow-black/25 transition hover:-translate-y-0.5 hover:bg-white"
+                className="group inline-flex items-center gap-2 rounded-full btn-grad-accent px-6 py-3.5 font-display text-sm font-bold text-primary-dark shadow-lg shadow-black/25 transition hover:-translate-y-0.5"
               >
                 {HERO.primaryCta.label}
                 <svg
@@ -111,7 +111,7 @@ export default function Home() {
               </Link>
               <Link
                 to={HERO.secondaryCta.to}
-                className="inline-flex items-center gap-2 rounded-full border border-white/40 bg-white/10 px-6 py-3.5 font-display text-sm font-semibold text-white shadow-sm backdrop-blur transition hover:-translate-y-0.5 hover:border-white/70 hover:bg-white/20"
+                className="inline-flex items-center gap-2 rounded-full border border-white/40 bg-white/10 px-6 py-3.5 font-display text-sm font-semibold text-white shadow-sm backdrop-blur transition hover:-translate-y-0.5 hover:border-white/70/20"
               >
                 <svg
                   className="h-4 w-4"
@@ -142,7 +142,7 @@ export default function Home() {
 
             {/* Kartu kecil untuk tablet dan mobile */}
             <div className="mt-6 flex w-full max-w-md items-center gap-3 rounded-2xl border border-white/20 bg-white/10 p-4 text-left shadow-sm backdrop-blur lg:hidden">
-              <div className="grid h-10 w-10 shrink-0 place-items-center rounded-2xl bg-accent text-primary-dark">
+              <div className="grid h-10 w-10 shrink-0 place-items-center rounded-2xl btn-grad-accent text-primary-dark">
                 <svg
                   className="h-5 w-5"
                   viewBox="0 0 24 24"
@@ -160,7 +160,7 @@ export default function Home() {
                 </div>
                 <div className="text-xs text-white/70">{HERO.imageCardText}</div>
               </div>
-              <span className="ml-auto shrink-0 rounded-full bg-accent px-2.5 py-1 font-display text-[11px] font-bold text-accent-dark">
+              <span className="ml-auto shrink-0 rounded-full btn-grad-accent px-2.5 py-1 font-display text-[11px] font-bold text-accent-dark">
                 {HERO.floatingBadge}
               </span>
             </div>
@@ -168,7 +168,7 @@ export default function Home() {
 
           {/* Kartu kecil di kanan bawah (desktop saja) */}
           <div className="absolute bottom-8 right-6 hidden max-w-xs items-center gap-3 rounded-2xl border border-white/20 bg-white/10 p-4 shadow-lg backdrop-blur lg:flex">
-            <div className="grid h-10 w-10 shrink-0 place-items-center rounded-2xl bg-accent text-primary-dark">
+            <div className="grid h-10 w-10 shrink-0 place-items-center rounded-2xl btn-grad-accent text-primary-dark">
               <svg
                 className="h-5 w-5"
                 viewBox="0 0 24 24"
@@ -213,7 +213,7 @@ export default function Home() {
               alt={ABOUT.imageAlt}
               className="w-full h-[260px] sm:h-[340px] md:h-[460px] object-cover rounded-2xl border border-bg-soft"
             />
-            <div className="mt-4 sm:mt-0 sm:absolute sm:bottom-4 sm:left-4 sm:right-auto sm:w-72 bg-primary text-white rounded-2xl p-4 sm:p-6 shadow-lg border border-white">
+            <div className="mt-4 sm:mt-0 sm:absolute sm:bottom-4 sm:left-4 sm:right-auto sm:w-72 bg-grad-green text-white rounded-2xl p-4 sm:p-6 shadow-lg border border-white">
               <div className="font-display font-bold text-2xl text-accent mb-2">
                 Visi Kami
               </div>
@@ -335,7 +335,7 @@ export default function Home() {
                 </div>
               </Link>
             ))}
-            <div className="bg-primary text-white rounded-2xl p-6 flex flex-col justify-center">
+            <div className="bg-grad-green text-white rounded-2xl p-6 flex flex-col justify-center">
               <div className="font-display font-bold text-xl mb-2">
                 Pendaftaran Dibuka
               </div>
@@ -478,7 +478,7 @@ export default function Home() {
                     to={`/kegiatan/${a.slug}`}
                     className="flex gap-4 p-4 rounded-2xl bg-white border border-border hover:shadow-sm transition"
                   >
-                    <div className="w-14 h-14 rounded-2xl bg-primary text-white flex flex-col items-center justify-center shrink-0">
+                    <div className="w-14 h-14 rounded-2xl bg-grad-green text-white flex flex-col items-center justify-center shrink-0">
                       <div className="font-display font-extrabold text-xl leading-none">
                         {String(d.getDate()).padStart(2, "0")}
                       </div>
@@ -611,7 +611,7 @@ export default function Home() {
 
       {/* CTA */}
       {CTA.active !== false && (
-      <section className="py-20 bg-primary text-white">
+      <section className="py-20 bg-grad-green text-white">
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 text-center">
           <div className="inline-block px-3 py-1 rounded-full bg-white/15 text-[11px] font-semibold tracking-widest mb-4">
             {CTA.badge}
@@ -641,7 +641,7 @@ export default function Home() {
             </Link>
             <Link
               to={CTA.secondaryCta.to}
-              className="border border-white/40 text-white font-display font-bold text-sm px-6 py-3 rounded-2xl hover:bg-white/10 transition"
+              className="border border-white/40 text-white font-display font-bold text-sm px-6 py-3 rounded-2xl/10 transition"
             >
               {CTA.secondaryCta.label}
             </Link>

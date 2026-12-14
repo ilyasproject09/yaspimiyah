@@ -31,7 +31,7 @@ export default function ActivityIndex() {
                 <button
                   key={f.id}
                   onClick={() => setFilter(f.id)}
-                  className={`px-4 py-2 rounded-2xl text-xs font-semibold transition ${filter === f.id ? 'bg-primary text-white' : 'bg-white text-dark border border-border hover:bg-bg-soft'}`}
+                  className={`px-4 py-2 rounded-2xl text-xs font-semibold transition ${filter === f.id ? 'btn-grad-green text-white' : 'bg-white text-dark border border-border hover:bg-bg-soft'}`}
                 >
                   {f.label}
                 </button>
@@ -84,7 +84,7 @@ export default function ActivityIndex() {
                     </div>
                     <div className="pt-4 mt-auto border-t border-border flex flex-wrap items-center justify-between gap-2">
                       <span className="text-xs font-semibold px-3 py-1 rounded-full bg-bg-warm text-accent-dark">{e.tag}</span>
-                      <Link to={`/kegiatan/${e.slug}`} className="bg-primary text-white text-xs font-bold px-4 py-2 rounded-2xl hover:bg-primary-dark transition">Detail Kegiatan →</Link>
+                      <Link to={`/kegiatan/${e.slug}`} className="btn-grad-green text-white text-xs font-bold px-4 py-2 rounded-2xl hover:bg-grad-green transition">Detail Kegiatan →</Link>
                     </div>
                   </div>
                 </article>

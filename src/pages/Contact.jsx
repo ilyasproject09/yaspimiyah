@@ -121,7 +121,7 @@ export default function Contact() {
                 type="submit"
                 disabled={sending}
                 aria-busy={sending || undefined}
-                className="inline-flex items-center gap-2 bg-primary text-white font-display font-bold text-sm px-6 py-3 rounded-2xl hover:bg-primary-dark transition disabled:opacity-60"
+                className="inline-flex items-center gap-2 btn-grad-green text-white font-display font-bold text-sm px-6 py-3 rounded-2xl hover:bg-grad-green transition disabled:opacity-60"
               >
                 {sending && <Spinner size={16} />}
                 {sending ? 'Mengirim...' : 'Kirim Pesan'}

@@ -59,6 +59,37 @@ body {
   background: var(--bg);
 }
 
+/* Background hijau gradient untuk konten yang tadinya hijau polos */
+.bg-grad-green {
+  background-image: linear-gradient(135deg, #21865b 0%, #176b45 45%, #104b35 100%);
+}
+
+/* Tombol hijau gradient dengan bayangan dan efek terang saat disentuh mouse */
+.btn-grad-green {
+  background-image: linear-gradient(135deg, #2a9d67 0%, #176b45 50%, #0d4230 100%);
+  box-shadow: 0 8px 20px -6px rgba(23, 107, 69, 0.55);
+  transition: filter 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-grad-green:hover {
+  filter: brightness(1.14);
+  transform: translateY(-1px);
+  box-shadow: 0 12px 24px -6px rgba(23, 107, 69, 0.6);
+}
+
+/* Tombol kuning gradient dengan bayangan dan efek terang saat disentuh mouse */
+.btn-grad-accent {
+  background-image: linear-gradient(135deg, #f6cf63 0%, #e8b93f 50%, #d9a521 100%);
+  box-shadow: 0 8px 20px -6px rgba(232, 185, 63, 0.6);
+  transition: filter 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-grad-accent:hover {
+  filter: brightness(1.1);
+  transform: translateY(-1px);
+  box-shadow: 0 12px 24px -6px rgba(232, 185, 63, 0.65);
+}
+
 /* Animasi masuk yang aman: hanya menggeser, tidak pernah menyembunyikan
    konten, supaya gambar dan teks selalu terlihat. */
 .reveal {

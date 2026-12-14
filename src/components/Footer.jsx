@@ -4,7 +4,7 @@ import { FOOTER_LINKS, getUnitLinks } from '../data/navigation.js'
 
 export default function Footer() {
   return (
-    <footer className="bg-primary-dark text-emerald-100">
+    <footer className="bg-grad-green text-emerald-100">
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6 py-12 grid gap-8 md:grid-cols-4">
         <div>
           <div className="flex items-center gap-2 mb-3">

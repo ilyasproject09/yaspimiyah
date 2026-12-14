@@ -19,9 +19,9 @@ export default function RunningText() {
   return (
     <div
       aria-label="Informasi kegiatan yang akan datang"
-      className="fixed inset-x-0 bottom-0 z-50 flex items-center bg-accent text-primary-dark"
+      className="fixed inset-x-0 bottom-0 z-50 flex items-center btn-grad-accent text-primary-dark"
     >
-      <span className="shrink-0 bg-primary-dark px-3 py-2 text-[10px] font-bold uppercase tracking-[.18em] text-accent sm:px-4 sm:text-xs">
+      <span className="shrink-0 bg-grad-green px-3 py-2 text-[10px] font-bold uppercase tracking-[.18em] text-accent sm:px-4 sm:text-xs">
         Agenda
       </span>
       <div className="overflow-hidden">

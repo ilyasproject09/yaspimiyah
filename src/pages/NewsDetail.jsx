@@ -57,7 +57,7 @@ export default function NewsDetail() {
                 <div className="flex flex-wrap items-center justify-between gap-4 pt-6 border-t border-border">
                   <span className="font-display font-bold text-xs text-dark">Bagikan Berita Ini:</span>
                   <div className="flex gap-2">
-                    <button className="px-3 py-1.5 rounded-2xl bg-emerald-50 text-emerald-700 text-xs font-bold hover:bg-emerald-100 transition">WhatsApp</button>
+                    <button className="px-3 py-1.5 rounded-2xl bg-gradient-to-br from-emerald-50 to-emerald-100 text-emerald-700 text-xs font-bold hover:bg-emerald-100 transition">WhatsApp</button>
                     <button className="px-3 py-1.5 rounded-2xl bg-blue-50 text-blue-700 text-xs font-bold hover:bg-blue-100 transition">Facebook</button>
                     <button className="px-3 py-1.5 rounded-2xl bg-slate-100 text-slate-700 text-xs font-bold hover:bg-slate-200 transition">Salin Tautan</button>
                   </div>
@@ -79,10 +79,10 @@ export default function NewsDetail() {
                     ))}
                   </div>
                 </div>
-                <div className="rounded-2xl p-6 bg-gradient-to-br from-primary-dark to-primary text-white">
+                <div className="rounded-2xl p-6 bg-gradient-to-br from-primary-dark via-primary to-primary-light text-white">
                   <h3 className="font-display font-bold text-base mb-2">Penerimaan Santri Baru</h3>
                   <p className="text-emerald-100 text-xs leading-relaxed mb-4">Pendaftaran tahun ajaran baru telah dibuka. Konsultasikan syarat dan beasiswa bersama admin kami.</p>
-                  <a href="#" className="block text-center bg-accent text-primary-dark text-xs font-bold px-4 py-2 rounded-2xl hover:bg-accent/90 transition">Hubungi Panitia PSB</a>
+                  <a href="#" className="block text-center btn-grad-accent text-primary-dark text-xs font-bold px-4 py-2 rounded-2xl transition">Hubungi Panitia PSB</a>
                 </div>
               </aside>
             </div>

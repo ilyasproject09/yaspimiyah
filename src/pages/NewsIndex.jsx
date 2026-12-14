@@ -38,7 +38,7 @@ export default function NewsIndex() {
           <Link to={`/berita/${featured.slug}`} className="grid lg:grid-cols-[708px_1fr] gap-0 bg-white rounded-3xl border border-border overflow-hidden shadow-sm hover:shadow-md transition block">
             <div className="relative bg-bg-card">
               <img src={featured.image} alt={featured.title} className="w-full h-full object-cover min-h-[320px]" />
-              <span className="absolute top-4 left-4 bg-accent text-accent-dark text-[11px] font-bold px-3 py-1 rounded-full">Warta Utama</span>
+              <span className="absolute top-4 left-4 btn-grad-accent text-accent-dark text-[11px] font-bold px-3 py-1 rounded-full">Warta Utama</span>
             </div>
             <div className="p-8 flex flex-col gap-4">
               <div className="flex items-center gap-3 text-xs text-muted">
@@ -49,7 +49,7 @@ export default function NewsIndex() {
               </div>
               <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-dark leading-tight">{featured.title}</h2>
               <p className="text-muted text-[15px] leading-relaxed">{featured.excerpt}</p>
-              <span className="self-start inline-flex items-center gap-2 bg-primary text-white text-xs font-display font-bold px-5 py-2.5 rounded-2xl hover:bg-primary-dark transition">
+              <span className="self-start inline-flex items-center gap-2 btn-grad-green text-white text-xs font-display font-bold px-5 py-2.5 rounded-2xl hover:bg-grad-green transition">
                 Baca Selengkapnya
               </span>
             </div>
@@ -72,7 +72,7 @@ export default function NewsIndex() {
                 <button
                   key={c}
                   onClick={() => { setCategory(c); setPage(1) }}
-                  className={`px-3.5 py-1.5 rounded-2xl text-xs font-semibold transition ${category === c ? 'bg-primary text-white' : 'bg-bg-soft text-dark hover:bg-border'}`}
+                  className={`px-3.5 py-1.5 rounded-2xl text-xs font-semibold transition ${category === c ? 'btn-grad-green text-white' : 'bg-bg-soft text-dark hover:bg-border'}`}
                 >
                   {c}
                 </button>
@@ -122,7 +122,7 @@ export default function NewsIndex() {
                   <button
                     key={p}
                     onClick={() => setPage(p)}
-                    className={`w-8 h-8 rounded-2xl text-xs font-bold ${p === currentPage ? 'bg-primary text-white' : 'text-dark hover:bg-bg-soft'}`}
+                    className={`w-8 h-8 rounded-2xl text-xs font-bold ${p === currentPage ? 'btn-grad-green text-white' : 'text-dark hover:bg-bg-soft'}`}
                   >
                     {p}
                   </button>

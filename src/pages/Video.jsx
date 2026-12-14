@@ -52,7 +52,7 @@ export default function Video() {
               <div className="flex flex-wrap gap-2">
                 <button
                   onClick={() => setActive('semua')}
-                  className={`px-4 py-2 rounded-2xl text-xs font-semibold transition ${active === 'semua' ? 'bg-primary text-white' : 'bg-white text-dark border border-border hover:bg-bg-soft'}`}
+                  className={`px-4 py-2 rounded-2xl text-xs font-semibold transition ${active === 'semua' ? 'btn-grad-green text-white' : 'bg-white text-dark border border-border hover:bg-bg-soft'}`}
                 >
                   Semua Divisi
                 </button>
@@ -60,7 +60,7 @@ export default function Video() {
                   <button
                     key={name}
                     onClick={() => setActive(name)}
-                    className={`px-4 py-2 rounded-2xl text-xs font-semibold transition ${active === name ? 'bg-primary text-white' : 'bg-white text-dark border border-border hover:bg-bg-soft'}`}
+                    className={`px-4 py-2 rounded-2xl text-xs font-semibold transition ${active === name ? 'btn-grad-green text-white' : 'bg-white text-dark border border-border hover:bg-bg-soft'}`}
                   >
                     {name}
                   </button>

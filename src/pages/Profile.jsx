@@ -64,14 +64,14 @@ export default function Profile() {
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6">
           <div className="grid lg:grid-cols-2 gap-8 mb-12">
             <div className="rounded-2xl p-8 bg-gradient-to-br from-primary/10 to-accent/10 border border-primary/20">
-              <div className="w-12 h-12 rounded-2xl bg-primary flex items-center justify-center text-white mb-4">
+              <div className="w-12 h-12 rounded-2xl bg-grad-green flex items-center justify-center text-white mb-4">
                 <svg className="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
               </div>
               <h3 className="font-display font-bold text-xl text-primary mb-3">Visi Yayasan</h3>
               <p className="text-dark text-[15px] leading-relaxed italic">"{VISION.text}"</p>
             </div>
             <div className="rounded-2xl p-8 bg-white border border-border shadow-sm">
-              <div className="w-12 h-12 rounded-2xl bg-primary-dark flex items-center justify-center text-white mb-4">
+              <div className="w-12 h-12 rounded-2xl bg-grad-green flex items-center justify-center text-white mb-4">
                 <svg className="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
               </div>
               <h3 className="font-display font-bold text-xl text-dark mb-3">Misi Yayasan</h3>
@@ -117,7 +117,7 @@ export default function Profile() {
                 </div>
               </Link>
             ))}
-            <div className="bg-primary text-white rounded-2xl p-5 flex flex-col justify-center">
+            <div className="bg-grad-green text-white rounded-2xl p-5 flex flex-col justify-center">
               <div className="font-display font-bold text-lg mb-1">5 Unit Pendidikan</div>
               <p className="text-emerald-100 text-xs mb-3">Pilih jenjang yang sesuai untuk putra-putri Anda.</p>
               <Link to="/kontak" className="self-start bg-white text-primary text-xs font-bold px-4 py-2 rounded-2xl">Hubungi Kami</Link>
@@ -184,7 +184,7 @@ export default function Profile() {
                 <p className="text-xs text-muted mt-1">{EMIS.institution.subtitle}</p>
               </div>
               <div className="text-right">
-                <div className="inline-block px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-[11px] font-bold">{EMIS.verified}</div>
+                <div className="inline-block px-3 py-1 rounded-full bg-gradient-to-br from-emerald-50 to-emerald-100 text-emerald-700 text-[11px] font-bold">{EMIS.verified}</div>
                 <div className="text-[11px] text-muted mt-1">Sinkronisasi Terakhir: {EMIS.lastSync}</div>
               </div>
             </div>
@@ -214,7 +214,7 @@ export default function Profile() {
             </div>
             <div className="flex flex-wrap items-center justify-between gap-3 bg-white rounded-xl border border-border p-4">
               <div className="text-sm font-semibold text-dark">{EMIS.document.title}</div>
-              <a href={EMIS.document.file} target="_blank" rel="noreferrer" className="bg-primary text-white text-xs font-bold px-4 py-2 rounded-xl hover:bg-primary-dark transition">{EMIS.document.label}</a>
+              <a href={EMIS.document.file} target="_blank" rel="noreferrer" className="btn-grad-green text-white text-xs font-bold px-4 py-2 rounded-xl hover:bg-grad-green transition">{EMIS.document.label}</a>
             </div>
           </div>
         </div>

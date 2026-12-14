@@ -19,7 +19,7 @@ export const NEWS = [
     readTime: '4 menit',
     views: 1240,
     image: '/Assets/pesantren/1.jpg',
-    tagColor: 'bg-primary',
+    tagColor: 'bg-grad-green',
   },
   {
     id: 2,
@@ -38,7 +38,7 @@ export const NEWS = [
     readTime: '3 menit',
     views: 980,
     image: '/Assets/yayasan/anak-anak.jpg',
-    tagColor: 'bg-primary-light',
+    tagColor: 'bg-grad-green',
   },
   {
     id: 3,
@@ -57,7 +57,7 @@ export const NEWS = [
     readTime: '2 menit',
     views: 2100,
     image: '/Assets/sma/6.jpeg',
-    tagColor: 'bg-accent',
+    tagColor: 'btn-grad-accent',
     tagText: 'text-accent-dark',
   },
   {
@@ -76,7 +76,7 @@ export const NEWS = [
     readTime: '3 menit',
     views: 760,
     image: '/Assets/yayasan/Guru/1.jpeg',
-    tagColor: 'bg-primary',
+    tagColor: 'bg-grad-green',
   },
   {
     id: 5,
@@ -92,7 +92,7 @@ export const NEWS = [
     readTime: '5 menit',
     views: 650,
     image: '/Assets/pesantren/galeri/hsn.jpg',
-    tagColor: 'bg-primary-light',
+    tagColor: 'bg-grad-green',
   },
   {
     id: 6,
@@ -108,7 +108,7 @@ export const NEWS = [
     readTime: '2 menit',
     views: 1100,
     image: '/Assets/smp/2.jpg',
-    tagColor: 'bg-primary',
+    tagColor: 'bg-grad-green',
   },
   {
     id: 7,
@@ -124,7 +124,7 @@ export const NEWS = [
     readTime: '2 menit',
     views: 420,
     image: '/Assets/smp/2.jpg',
-    tagColor: 'bg-primary-light',
+    tagColor: 'bg-grad-green',
   },
   {
     id: 8,
@@ -140,7 +140,7 @@ export const NEWS = [
     readTime: '2 menit',
     views: 890,
     image: '/Assets/tk-kober/kreativitas.jpg',
-    tagColor: 'bg-accent',
+    tagColor: 'btn-grad-accent',
     tagText: 'text-accent-dark',
   },
   {
@@ -157,7 +157,7 @@ export const NEWS = [
     readTime: '4 menit',
     views: 1320,
     image: '/Assets/pesantren/galeri/1.jpg',
-    tagColor: 'bg-primary-light',
+    tagColor: 'bg-grad-green',
   },
   {
     id: 10,
@@ -173,7 +173,7 @@ export const NEWS = [
     readTime: '2 menit',
     views: 540,
     image: '/Assets/diniyah/galeri/bukabersama.jpg',
-    tagColor: 'bg-primary-light',
+    tagColor: 'bg-grad-green',
   },
   {
     id: 11,
@@ -189,7 +189,7 @@ export const NEWS = [
     readTime: '3 menit',
     views: 710,
     image: '/Assets/smp/galeri/belajarinteraktif.jpg',
-    tagColor: 'bg-primary',
+    tagColor: 'bg-grad-green',
   },
   {
     id: 12,
@@ -205,7 +205,7 @@ export const NEWS = [
     readTime: '2 menit',
     views: 950,
     image: '/Assets/pesantren/galeri/hsn.jpg',
-    tagColor: 'bg-primary-light',
+    tagColor: 'bg-grad-green',
   },
 ]
 

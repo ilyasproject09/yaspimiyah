@@ -19,7 +19,7 @@ export default function Gallery() {
           <div className="flex flex-wrap gap-2">
             <button
               onClick={() => setActive('semua')}
-              className={`px-4 py-2 rounded-2xl text-xs font-semibold transition ${active === 'semua' ? 'bg-primary text-white' : 'bg-white text-dark border border-border hover:bg-bg-soft'}`}
+              className={`px-4 py-2 rounded-2xl text-xs font-semibold transition ${active === 'semua' ? 'btn-grad-green text-white' : 'bg-white text-dark border border-border hover:bg-bg-soft'}`}
             >
               Semua Divisi
             </button>
@@ -27,7 +27,7 @@ export default function Gallery() {
               <button
                 key={d.id}
                 onClick={() => setActive(d.id)}
-                className={`px-4 py-2 rounded-2xl text-xs font-semibold transition ${active === d.id ? 'bg-primary text-white' : 'bg-white text-dark border border-border hover:bg-bg-soft'}`}
+                className={`px-4 py-2 rounded-2xl text-xs font-semibold transition ${active === d.id ? 'btn-grad-green text-white' : 'bg-white text-dark border border-border hover:bg-bg-soft'}`}
               >
                 {d.name}
               </button>

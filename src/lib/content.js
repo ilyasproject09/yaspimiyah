@@ -314,7 +314,7 @@ export async function hydrateContent() {
         readTime: item.read_time || '',
         views: item.views || 0,
         image: item.image || '',
-        tagColor: item.tag_color || 'bg-primary',
+        tagColor: item.tag_color || 'bg-grad-green',
         tagText: item.tag_text || '',
       })),
     )
@@ -345,7 +345,7 @@ export async function hydrateContent() {
           .filter((a) => a && typeof a === 'object')
           .map((a) => ({ time: asText(a.time), text: asText(a.text) })),
         tag: item.tag || '',
-        badgeColor: item.badge_color || 'bg-primary',
+        badgeColor: item.badge_color || 'bg-grad-green',
         featured: Boolean(item.featured),
       })),
     )

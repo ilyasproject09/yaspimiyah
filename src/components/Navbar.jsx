@@ -71,7 +71,7 @@ export default function Navbar() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <Link to="/kontak" className="hidden md:inline-flex items-center gap-2 bg-primary text-white text-sm font-display font-semibold px-4 py-2 rounded-full hover:bg-primary-dark transition">
+          <Link to="/kontak" className="hidden md:inline-flex items-center gap-2 btn-grad-green text-white text-sm font-display font-semibold px-4 py-2 rounded-full hover:bg-grad-green transition">
             Pendaftaran
           </Link>
           <button
@@ -100,7 +100,7 @@ export default function Navbar() {
                 {u.label}
               </Link>
             ))}
-            <Link to="/kontak" onClick={() => setOpen(false)} className="mt-2 inline-flex items-center justify-center gap-2 bg-primary text-white text-sm font-display font-semibold px-4 py-2 rounded-full hover:bg-primary-dark transition">
+            <Link to="/kontak" onClick={() => setOpen(false)} className="mt-2 inline-flex items-center justify-center gap-2 btn-grad-green text-white text-sm font-display font-semibold px-4 py-2 rounded-full hover:bg-grad-green transition">
               Pendaftaran
             </Link>
           </nav>

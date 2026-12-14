@@ -70,7 +70,7 @@ export default function Structure() {
                     <div className="text-muted text-[11px] mt-1">{leader.unit}</div>
                   )}
                   <p className="text-muted text-xs mt-2 leading-relaxed">{leader.description}</p>
-                  <span className="inline-block mt-3 px-3 py-1 rounded-full bg-accent text-primary-dark text-[11px] font-bold tracking-wider">
+                  <span className="inline-block mt-3 px-3 py-1 rounded-full btn-grad-accent text-primary-dark text-[11px] font-bold tracking-wider">
                     PIMPINAN YAYASAN
                   </span>
                 </div>

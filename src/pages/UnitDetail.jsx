@@ -64,7 +64,7 @@ export default function UnitDetail() {
               ))}
             </div>
             <div className="flex flex-wrap gap-2 mb-6">
-              <span className="text-xs font-semibold px-3 py-1.5 rounded-full bg-primary text-white">{unit.programLabel}</span>
+              <span className="text-xs font-semibold px-3 py-1.5 rounded-full btn-grad-green text-white">{unit.programLabel}</span>
               {Number(unit.students) > 0 && (
                 <span className="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full bg-primary/10 text-primary">
                   <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
@@ -73,7 +73,7 @@ export default function UnitDetail() {
               )}
             </div>
             <div className="flex flex-wrap gap-3">
-              <Link to="/kontak" className="bg-primary text-white font-display font-semibold text-sm px-6 py-3 rounded-2xl hover:bg-primary-dark transition">Daftar Sekarang</Link>
+              <Link to="/kontak" className="btn-grad-green text-white font-display font-semibold text-sm px-6 py-3 rounded-2xl hover:bg-grad-green transition">Daftar Sekarang</Link>
               <a href="#profil-unit" className="bg-white text-primary font-display font-semibold text-sm px-6 py-3 rounded-2xl border border-primary hover:bg-bg-soft transition">Lihat Profil</a>
             </div>
           </div>
@@ -154,7 +154,7 @@ export default function UnitDetail() {
             </div>
           </div>
           <div className="space-y-5">
-            <div className="bg-primary text-white rounded-2xl p-6">
+            <div className="bg-grad-green text-white rounded-2xl p-6">
               <div className="text-[11px] tracking-widest text-emerald-200 font-bold mb-2">KEPALA UNIT</div>
               <div className="flex items-center gap-3">
                 <img src={leader.photo} alt={leader.name} className="w-14 h-14 rounded-full object-cover border-2 border-white" />
@@ -169,7 +169,7 @@ export default function UnitDetail() {
                 <div className="text-[11px] tracking-widest text-primary font-bold mb-2">{curriculum.subtitle}</div>
                 <div className="font-display font-bold text-lg text-dark mb-2">{curriculum.title}</div>
                 <p className="text-xs text-muted leading-relaxed mb-4">{curriculum.text}</p>
-                <a href={curriculum.file} target="_blank" rel="noreferrer" className="inline-block bg-primary text-white text-xs font-bold px-4 py-2 rounded-2xl">{curriculum.downloadLabel}</a>
+                <a href={curriculum.file} target="_blank" rel="noreferrer" className="inline-block btn-grad-green text-white text-xs font-bold px-4 py-2 rounded-2xl">{curriculum.downloadLabel}</a>
               </div>
             )}
             {emisUnit && (
@@ -271,7 +271,7 @@ export default function UnitDetail() {
                   <div className="text-xs text-muted">{EMIS.institution.subtitle}</div>
                 </div>
                 <div className="text-right text-[11px] text-muted">
-                  <div className="inline-block px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 font-bold mb-1">{EMIS.verified}</div>
+                  <div className="inline-block px-3 py-1 rounded-full bg-gradient-to-br from-emerald-50 to-emerald-100 text-emerald-700 font-bold mb-1">{EMIS.verified}</div>
                   <div>Sinkronisasi Terakhir: {EMIS.lastSync}</div>
                 </div>
               </div>
@@ -288,7 +288,7 @@ export default function UnitDetail() {
                   </div>
                 ))}
               </div>
-              <a href={EMIS.document.file} target="_blank" rel="noreferrer" className="inline-block mt-4 bg-primary text-white text-xs font-bold px-4 py-2 rounded-xl">{EMIS.document.label}</a>
+              <a href={EMIS.document.file} target="_blank" rel="noreferrer" className="inline-block mt-4 btn-grad-green text-white text-xs font-bold px-4 py-2 rounded-xl">{EMIS.document.label}</a>
             </div>
           </div>
         </section>
@@ -319,14 +319,14 @@ export default function UnitDetail() {
       </section>
 
       {/* CTA */}
-      <section className="py-16 bg-primary text-white">
+      <section className="py-16 bg-grad-green text-white">
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 text-center">
           <div className="inline-block px-3 py-1 rounded-full bg-white/15 text-[11px] font-semibold tracking-widest mb-4">{CTA.year}</div>
           <h2 className="font-display font-extrabold text-2xl sm:text-3xl mb-4">Bergabung Bersama {unit.shortName}</h2>
           <p className="text-emerald-100 mb-8 max-w-2xl mx-auto">{CTA.text}</p>
           <div className="flex flex-wrap items-center justify-center gap-4">
             <Link to="/kontak" className="bg-white text-primary font-display font-bold text-sm px-6 py-3 rounded-2xl hover:bg-bg-soft transition">{CTA.primaryCta.label}</Link>
-            <Link to="/kegiatan" className="border border-white/40 text-white font-display font-bold text-sm px-6 py-3 rounded-2xl hover:bg-white/10 transition">Lihat Kegiatan</Link>
+            <Link to="/kegiatan" className="border border-white/40 text-white font-display font-bold text-sm px-6 py-3 rounded-2xl/10 transition">Lihat Kegiatan</Link>
           </div>
         </div>
       </section>
