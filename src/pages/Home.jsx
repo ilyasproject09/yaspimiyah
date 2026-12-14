@@ -11,7 +11,8 @@ export default function Home() {
   const latestNews = NEWS.slice(0, 3);
   const upcoming = ACTIVITIES.filter((a) => a.status === "upcoming").slice(0, 3);
   const galleryPreview = GALLERY_DIVISIONS.flatMap((g) => g.photos).slice(0, 6);
-  const featuredVideo = VIDEOS[0];
+  // Video beranda hanya yang ditandai dari dashboard. Tanpa tanda, bagian ini kosong.
+  const featuredVideo = VIDEOS.find((video) => video.featured);
 
   return (
     <div className="bg-white">
@@ -291,8 +292,14 @@ export default function Home() {
                   <p className="text-xs text-muted leading-relaxed line-clamp-2">
                     {unit.description}
                   </p>
-                  <div className="text-[11px] font-semibold text-primary mt-auto pt-2">
-                    {unit.programLabel}
+                  <div className="mt-auto pt-2 flex items-center justify-between gap-2">
+                    <span className="text-[11px] font-semibold text-primary">{unit.programLabel}</span>
+                    {Number(unit.students) > 0 && (
+                      <span className="inline-flex items-center gap-1 shrink-0 rounded-full bg-primary/10 px-2.5 py-1 text-[10px] font-bold text-primary">
+                        <svg className="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                        {Number(unit.students).toLocaleString('id-ID')} Siswa
+                      </span>
+                    )}
                   </div>
                 </div>
               </Link>
@@ -513,7 +520,7 @@ export default function Home() {
                 </>
               ) : (
                 <div className="flex h-full items-center justify-center text-sm text-muted">
-                  Belum ada video
+                  Belum ada video beranda
                 </div>
               )}
             </div>

@@ -108,6 +108,12 @@ export default function Profile() {
                   <div className="font-display font-bold text-sm text-dark">{u.shortName}</div>
                   <div className="text-[11px] text-primary font-semibold mt-0.5">{u.level}</div>
                   <p className="text-xs text-muted leading-relaxed mt-1 line-clamp-2">{u.programLabel}</p>
+                  {Number(u.students) > 0 && (
+                    <span className="inline-flex items-center gap-1 mt-2 rounded-full bg-primary/10 px-2.5 py-1 text-[10px] font-bold text-primary">
+                      <svg className="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                      {Number(u.students).toLocaleString('id-ID')} Siswa
+                    </span>
+                  )}
                 </div>
               </Link>
             ))}

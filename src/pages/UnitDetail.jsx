@@ -65,6 +65,12 @@ export default function UnitDetail() {
             </div>
             <div className="flex flex-wrap gap-2 mb-6">
               <span className="text-xs font-semibold px-3 py-1.5 rounded-full bg-primary text-white">{unit.programLabel}</span>
+              {Number(unit.students) > 0 && (
+                <span className="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full bg-primary/10 text-primary">
+                  <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                  {Number(unit.students).toLocaleString('id-ID')} Siswa
+                </span>
+              )}
             </div>
             <div className="flex flex-wrap gap-3">
               <Link to="/kontak" className="bg-primary text-white font-display font-semibold text-sm px-6 py-3 rounded-2xl hover:bg-primary-dark transition">Daftar Sekarang</Link>
@@ -299,6 +305,12 @@ export default function UnitDetail() {
                 <div>
                   <div className="font-display font-bold text-xs text-dark">{u.shortName}</div>
                   <div className="text-[10px] text-muted">{u.level}</div>
+                  {Number(u.students) > 0 && (
+                    <span className="inline-flex items-center gap-1 mt-1 text-[10px] font-bold text-primary">
+                      <svg className="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                      {Number(u.students).toLocaleString('id-ID')} Siswa
+                    </span>
+                  )}
                 </div>
               </Link>
             ))}

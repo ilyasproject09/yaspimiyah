@@ -23,6 +23,7 @@ export const UNITS = [
       { id: 2, value: "24 Jam", label: "Pembinaan" },
       { id: 3, value: "Iman • Ilmu • Amal", label: "Pendidikan Islam Terpadu" },
     ],
+    students: 100,
     programLabel: "Tahfidz Muttun",
     programsTitle: "Pendidikan Berkualitas Berlandaskan Nilai Islam",
     programsText:
@@ -100,6 +101,7 @@ export const UNITS = [
       { id: 2, value: "12", label: "Guru" },
       { id: 3, value: "15+", label: "Kegiatan Edukatif" },
     ],
+    students: 120,
     programLabel: "Tahfidz • Calistung • Seni & Kreativitas",
     programsTitle: "Karakteristik Pembelajaran",
     programsText:
@@ -214,6 +216,7 @@ export const UNITS = [
       { id: 2, value: "15", label: "Ustadz/Ustadzah" },
       { id: 3, value: "12+", label: "Tahun Mengabdi" },
     ],
+    students: 79,
     programLabel: "Tahfidz • Tahsin • Fiqih • Akhlak",
     programsTitle: "Program Pendidikan Madrasah",
     programsText:
@@ -298,6 +301,7 @@ export const UNITS = [
       { id: 2, value: "25", label: "Guru" },
       { id: 3, value: "35+", label: "Prestasi" },
     ],
+    students: 250,
     programLabel: "Tahfidz • English Class • IT Class",
     programsTitle: "Program Unggulan SMP IT",
     programsText:
@@ -369,6 +373,7 @@ export const UNITS = [
       { id: 2, value: "32", label: "Guru" },
       { id: 3, value: "50+", label: "Prestasi" },
     ],
+    students: 320,
     programLabel: "Tahfidz • English Club • Digital Class",
     programsTitle: "Program Unggulan SMA IT",
     programsText:

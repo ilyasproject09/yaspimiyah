@@ -159,22 +159,47 @@ const normalizeUnit = (item, fallbackUnit) => {
   const extra = normalizeUnitExtra(hasData('extra') ? data.extra : fallback.extra)
   const emis = hasData('emis') && data.emis && typeof data.emis === 'object' ? { ...data.emis, stats: asArray(data.emis.stats) } : hasData('emis') ? null : fallback.emis ?? null
   const curriculum = hasData('curriculum') && data.curriculum && typeof data.curriculum === 'object' ? data.curriculum : hasData('curriculum') ? null : fallback.curriculum ?? null
+  // Jumlah siswa: kolom `students` di database menang. Bila masih 0,
+  // pakai nilai bawaan website supaya tampilan tidak kosong.
+  const rawStudents = Number(item.students)
+  const students = Number.isFinite(rawStudents) && rawStudents > 0 ? Math.trunc(rawStudents) : Number(fallback.students) || 0
+  const isStudentLabel = (label) => /santri|siswa|peserta didik/i.test(asText(label))
+  const syncStudents = (list) =>
+    !students
+      ? list
+      : list.some((stat) => isStudentLabel(stat?.label))
+        ? list.map((stat) => (isStudentLabel(stat?.label) ? { ...stat, value: String(students) } : stat))
+        : [{ id: 1, label: 'Siswa', value: String(students) }, ...list]
+  const baseStats = hasData('stats') && Array.isArray(data.stats)
+      ? data.stats.map((stat, index) => ({ id: stat?.id ?? index + 1, label: asText(stat?.label), value: asText(stat?.value) }))
+      : asArray(fallback.stats)
+  const syncedProfile = profile && students
+    ? {
+        ...profile,
+        items: asArray(profile.items).map((entry) =>
+          isStudentLabel(entry?.label) && /total/i.test(asText(entry?.label))
+            ? { ...entry, value: `${students} Orang` }
+            : entry,
+        ),
+      }
+    : profile
+  const syncedEmis = emis && students
+    ? { ...emis, stats: asArray(emis.stats).map((stat) => (isStudentLabel(stat?.label) ? { ...stat, value: String(students) } : { ...stat, value: asText(stat?.value) })) }
+    : emis
   return {
     ...fallback,
     ...data,
     speech,
-    profile,
+    profile: syncedProfile,
     extra,
-    emis,
+    emis: syncedEmis,
     curriculum,
     features: hasData('features') ? asArray(data.features) : asArray(fallback.features),
     programs: hasData('programs') && Array.isArray(data.programs) ? data.programs : asArray(fallback.programs),
     programsTitle: hasData('programsTitle') ? asText(data.programsTitle) : fallback.programsTitle || '',
     programsText: hasData('programsText') ? asText(data.programsText) : fallback.programsText || '',
     programLabel: hasData('programLabel') ? asText(data.programLabel) : asText(fallback.programLabel),
-    stats: hasData('stats') && Array.isArray(data.stats)
-      ? data.stats.map((stat, index) => ({ id: stat?.id ?? index + 1, label: asText(stat?.label), value: asText(stat?.value) }))
-      : asArray(fallback.stats),
+    stats: syncStudents(baseStats),
     id: item.id,
     slug: item.slug,
     name: item.name || fallback.name || '',
@@ -186,7 +211,7 @@ const normalizeUnit = (item, fallbackUnit) => {
     logo: item.logo || fallback.logo || '',
     heroImage: item.hero_image || fallback.heroImage || '',
     programCount: item.program_count || 0,
-    students: item.students || 0,
+    students,
   }
 }
 
@@ -384,6 +409,8 @@ export async function hydrateContent() {
         thumbnail: item.thumbnail || '',
         duration: item.duration || '',
         description: item.description || '',
+        // Video beranda dipilih dari dashboard.
+        featured: Boolean(item.featured),
       })),
     )
   }
